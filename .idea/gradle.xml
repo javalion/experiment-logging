@@ -8,6 +8,9 @@
         <option name="modules">
           <set>
             <option value="$PROJECT_DIR$" />
+            <option value="$PROJECT_DIR$/core-logging" />
+            <option value="$PROJECT_DIR$/jakarta-servlet-logging" />
+            <option value="$PROJECT_DIR$/legacy-servlet-logging" />
           </set>
         </option>
         <option name="myGradleHome" value="" />

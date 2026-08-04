@@ -6,4 +6,13 @@ dependencies {
     // "provided" scope equivalent in Gradle: available at compile time only,
     // the container (e.g. Tomcat 9 and earlier) supplies the implementation at runtime.
     compileOnly 'javax.servlet:javax.servlet-api:4.0.1'
+
+    // Reusable test doubles for core-logging abstractions (e.g. TestCorrelationIdGenerator),
+    // shared with any other module that depends on core-logging rather than duplicated here.
+    testImplementation testFixtures(project(':core-logging'))
+
+    // Provides a real SLF4J MDC implementation for tests. Without a binding that implements MDC
+    // (slf4j-simple, for example, wires MDC to a no-op adapter), CorrelationFilter's MDC
+    // behavior would be untestable since every put/get/remove would silently do nothing.
+    testRuntimeOnly 'ch.qos.logback:logback-classic:1.5.6'
 }

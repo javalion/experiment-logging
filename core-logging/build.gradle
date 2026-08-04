@@ -1,5 +1,7 @@
 description = 'Core, servlet-agnostic logging APIs and utilities shared by the servlet-specific modules.'
 
+apply plugin: 'java-test-fixtures'
+
 dependencies {
     api 'org.slf4j:slf4j-api:2.0.7'
 }

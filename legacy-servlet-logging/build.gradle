@@ -1,0 +1,9 @@
+description = 'Logging integration for the legacy javax.servlet API (Java EE / Servlet 4.x).'
+
+dependencies {
+    api project(':core-logging')
+
+    // "provided" scope equivalent in Gradle: available at compile time only,
+    // the container (e.g. Tomcat 9 and earlier) supplies the implementation at runtime.
+    compileOnly 'javax.servlet:javax.servlet-api:4.0.1'
+}

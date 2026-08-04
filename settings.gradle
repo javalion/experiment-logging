@@ -1,0 +1,5 @@
+rootProject.name = 'experiment-logging'
+
+include 'core-logging',
+        'legacy-servlet-logging',
+        'jakarta-servlet-logging'

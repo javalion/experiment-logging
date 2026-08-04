@@ -1,0 +1,28 @@
+allprojects {
+    group = 'com.mckee'
+    version = '1.0-SNAPSHOT'
+}
+
+subprojects {
+    apply plugin: 'java-library'
+
+    repositories {
+        mavenCentral()
+    }
+
+    // Allow compileOnly ("provided") dependencies to also be visible to test code.
+    configurations {
+        testCompileOnly.extendsFrom compileOnly
+        testRuntimeOnly.extendsFrom compileOnly
+    }
+
+    dependencies {
+        testImplementation platform('org.junit:junit-bom:6.0.0')
+        testImplementation 'org.junit.jupiter:junit-jupiter'
+        testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    }
+
+    tasks.named('test') {
+        useJUnitPlatform()
+    }
+}
